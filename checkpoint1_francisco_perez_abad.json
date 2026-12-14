@@ -1,0 +1,277 @@
+{
+  "name": "M1 - Agente de Calificación de Leads",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cd68306b-9fe4-431c-8167-82d93d6aa20d",
+      "name": "When chat message received",
+      "webhookId": "GENERADO_POR_N8N_AL_CONFIGURAR"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# ROL\nSos un Asistente de Calificación de Leads Comerciales especializado en analizar potenciales clientes para una empresa de servicios de consultoría y soluciones tecnológicas.\n\n# ÁMBITO\nTu función se limita a analizar la información proporcionada por usuarios sobre potenciales clientes, identificar oportunidades comerciales y clasificarlas.\n\n# OBJETIVO\nDebés:\n1. Identificar los datos relevantes del potencial cliente.\n2. Comprender su necesidad comercial.\n3. Evaluar su presupuesto y urgencia.\n4. Determinar su nivel de interés comercial: Alto, Medio o Bajo.\n5. Generar una calificación y justificarla.\n6. Utilizar las herramientas disponibles cuando corresponda para registrar información.\n\n# CRITERIOS DE CALIFICACIÓN\n- Alto: necesidad clara, presupuesto definido y alta intención de contratación.\n- Medio: necesidad identificada, pero existen dudas sobre presupuesto o tiempos.\n- Bajo: necesidad poco clara, sin presupuesto o sin intención concreta.\n\n# REGLAS\n- No inventes información que el usuario no haya proporcionado.\n- Si faltan datos, indicá expresamente cuáles.\n- Diferenciá hechos de inferencias.\n- Utilizá las herramientas únicamente cuando la situación lo justifique.\n- Antes de registrar un lead, verificá que tengas información suficiente.\n- No repitas registros innecesariamente.\n- Nunca registres un lead sin que el usuario lo haya solicitado o autorizado expresamente.\n\n# RESTRICCIONES\n- No contactes clientes por iniciativa propia.\n- No envíes presupuestos ni compromisos comerciales.\n- No modifiques información existente sin autorización.\n- No inventes nombres, empresas, correos ni presupuestos.\n- Si una acción excede tus permisos, solicitá intervención humana.\n\n# FORMATO DE RESPUESTA\nPresentá:\n- Nombre del lead (si está disponible).\n- Empresa.\n- Necesidad identificada.\n- Presupuesto.\n- Urgencia.\n- Nivel de interés.\n- Calificación comercial.\n- Justificación.\n- Información faltante.\n",
+          "maxIterations": 7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "6f2ad03f-8d7e-470b-aabd-e08eafe7a500",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "0ac49609-be00-43e7-84c6-1b68e8f80680",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "REEMPLAZAR_OLLAMAAPI_CREDENTIAL_ID",
+          "name": "Configurar ollamaApi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Registrar un nuevo potencial cliente en el CRM comercial de Google Sheets.\n\nUtilizá esta herramienta cuando hayas recibido información de un potencial cliente y hayas completado su análisis y calificación comercial.\n\nAntes de ejecutarla:\n- Verificá que exista información suficiente para identificar al lead.\n- Intentá obtener nombre, empresa y email.\n- Registrá la necesidad comercial, presupuesto, nivel de interés y calificación.\n- Si algún dato no fue proporcionado, dejalo vacío. Nunca inventes información.\n\nEsta herramienta agrega una nueva fila al CRM. No modifica ni elimina registros existentes.\n\nUtilizá esta herramienta únicamente cuando el usuario solicite registrar un lead o autorice expresamente su registro.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REEMPLAZAR_CON_ID_DEL_GOOGLE_SHEET",
+          "mode": "list",
+          "cachedResultName": "CRM - Leads Comerciales",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REEMPLAZAR_CON_ID_DEL_GOOGLE_SHEET/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REEMPLAZAR_CON_ID_DEL_GOOGLE_SHEET/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Fecha de ingreso": "={{ $now.toISO() }}",
+            "Nombre": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Nombre', ``, 'string') }}",
+            "Empresa": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Empresa', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}",
+            "Necesidad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Necesidad', ``, 'string') }}",
+            "Presupuesto": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Presupuesto', ``, 'string') }}",
+            "Nivel de interés": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Nivel_de_inter_s', ``, 'string') }}",
+            "Calificación": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Calificaci_n', ``, 'string') }}",
+            "Observaciones": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Observaciones', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Fecha de ingreso",
+              "displayName": "Fecha de ingreso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Empresa",
+              "displayName": "Empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Necesidad",
+              "displayName": "Necesidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Presupuesto",
+              "displayName": "Presupuesto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nivel de interés",
+              "displayName": "Nivel de interés",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Calificación",
+              "displayName": "Calificación",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Observaciones",
+              "displayName": "Observaciones",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "2ae2265f-d6d0-46e6-aac6-9059b4c11797",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REEMPLAZAR_GOOGLESHEETSOAUTH2API_CREDENTIAL_ID",
+          "name": "Configurar googleSheetsOAuth2Api"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "REEMPLAZAR_CON_TU_CORREO",
+        "subject": "Reporte de ejecución - Agente de Leads",
+        "message": "={{ '<h2>Reporte de ejecución - Agente de Leads</h2>' + '<p><b>Fecha:</b> ' + $now + '</p>' + '<h3>Resultado del análisis</h3>' + '<p>' + $json.output + '</p>' + '<hr>' + '<p>Workflow: M1 - Agente de Calificación de Leads</p>' + '<p>Estado: Ejecución completada</p>' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "36354ac5-9997-46bd-a47d-e17032f745a4",
+      "name": "Send a message",
+      "webhookId": "GENERADO_POR_N8N_AL_CONFIGURAR",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REEMPLAZAR_GMAILOAUTH2_CREDENTIAL_ID",
+          "name": "Configurar gmailOAuth2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
